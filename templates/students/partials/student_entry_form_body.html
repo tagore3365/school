@@ -1,0 +1,14 @@
+<form method="post" id="student-entry-form" class="needs-validation student-entry-form" novalidate data-enter-navigation="true">
+    {% csrf_token %}
+    {% include "components/form_row.html" with left_field=form.admission_number left_required=True right_field=form.roll_number right_required=True %}
+    {% include "components/form_row.html" with left_field=form.student_name left_required=True %}
+    {% include "components/form_row.html" with left_field=form.father_name left_required=True right_field=form.mother_name %}
+    {% include "components/form_row.html" with left_field=form.gender left_required=True right_field=form.date_of_birth right_required=True %}
+    {% include "components/form_row.html" with left_field=form.academic_session left_required=True right_field=form.school_class right_required=True %}
+    {% include "components/form_row.html" with left_field=form.section left_required=True right_field=form.status right_required=True %}
+    {% include "components/form_row.html" with left_field=form.mobile_number left_required=True %}
+
+    <div class="erp-form-footer d-flex flex-column flex-md-row justify-content-end gap-2 mt-4 pt-4 border-top">
+        {% include "components/toolbar.html" with toolbar_buttons=bottom_toolbar_buttons toolbar_label="Student entry bottom toolbar" %}
+    </div>
+</form>

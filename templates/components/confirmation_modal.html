@@ -1,0 +1,16 @@
+<div class="modal" tabindex="-1" id="{{ modal_id|default:'confirmationModal' }}" aria-labelledby="{{ modal_id|default:'confirmationModal' }}Label" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="{{ modal_id|default:'confirmationModal' }}Label">{{ modal_title|default:'Confirm Action' }}</h5>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">{{ modal_message|default:'Are you sure you want to continue?' }}</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary">Cancel</button>
+                <button type="button" class="btn btn-primary">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,10 @@
+<div class="row g-4">
+    <div class="col-12 {% if right_field %}col-md-6{% endif %}">
+        {% include "students/partials/form_field.html" with field=left_field required=left_required %}
+    </div>
+    {% if right_field %}
+        <div class="col-12 col-md-6">
+            {% include "students/partials/form_field.html" with field=right_field required=right_required %}
+        </div>
+    {% endif %}
+</div>

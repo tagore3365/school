@@ -1,0 +1,13 @@
+<div class="btn-toolbar erp-toolbar" role="toolbar" aria-label="{{ toolbar_label|default:'Page toolbar' }}">
+    {% for button in toolbar_buttons %}
+        {% if button.href %}
+            <a class="btn {{ button.style|default:'btn-outline-secondary' }}" href="{{ button.href }}"{% if button.disabled %} aria-disabled="true" tabindex="-1"{% endif %}>
+                {% if button.icon %}<span class="erp-icon">{{ button.icon }}</span>{% endif %}{{ button.label }}
+            </a>
+        {% else %}
+            <button class="btn {{ button.style|default:'btn-outline-secondary' }}" type="{{ button.type|default:'button' }}"{% if button.form %} form="{{ button.form }}"{% endif %}{% if button.name %} name="{{ button.name }}"{% endif %}{% if button.value %} value="{{ button.value }}"{% endif %}{% if button.disabled %} disabled{% endif %}>
+                {% if button.icon %}<span class="erp-icon">{{ button.icon }}</span>{% endif %}{{ button.label }}
+            </button>
+        {% endif %}
+    {% endfor %}
+</div>
