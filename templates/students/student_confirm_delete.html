@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Student | School MIS{% endblock %}
+
+{% block content %}
+{% include "components/page_header.html" %}
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <div class="erp-empty-state text-center py-4">
+            <div class="erp-empty-icon text-danger">!</div>
+            <h3 class="h5">Delete {{ student.student_name }}?</h3>
+            <p class="text-muted">This will permanently delete admission number {{ student.admission_number }}.</p>
+            <form method="post" class="d-flex justify-content-center gap-2">
+                {% csrf_token %}
+                <button class="btn btn-outline-danger" type="submit">Delete Student</button>
+                <a class="btn btn-outline-secondary" href="{% url 'students:student_list' %}">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+<form method="get" class="row g-3 align-items-center erp-search-box">
+    <div class="col-12 col-md-8 col-xl-6">
+        {{ search_form.q }}
+    </div>
+    <div class="col-12 col-md-4">
+        <button class="btn btn-primary" type="submit">Search</button>
+        {% if search_query %}
+            <a class="btn btn-outline-secondary" href="{{ clear_url }}">Clear</a>
+        {% endif %}
+    </div>
+</form>

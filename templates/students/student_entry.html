@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Student Entry | School MIS{% endblock %}
+
+{% block content %}
+{% include "components/page_header.html" %}
+{% include "components/card_container.html" with card_class="erp-entry-card border-0 shadow-sm" card_title="Student Details" card_subtitle="Fields marked with * are required." card_body_template="students/partials/student_entry_form_body.html" %}
+{% include "components/confirmation_modal.html" with modal_id="studentEntryModal" modal_title="Student Entry" modal_message="Saving will be enabled in the next milestone." %}
+{% endblock %}

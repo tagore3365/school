@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Student Master | School MIS{% endblock %}
+
+{% block content %}
+{% include "components/page_header.html" %}
+{% include "components/data_table_toolbar.html" %}
+{% include "components/data_table.html" %}
+{% include "components/pagination.html" with pagination_label="Student list pagination" %}
+{% include "components/confirmation_modal.html" with modal_id="studentActionModal" modal_title="Student Action" modal_message="Student actions will be enabled in a future milestone." %}
+{% endblock %}

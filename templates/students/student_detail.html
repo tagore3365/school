@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}View Student | School MIS{% endblock %}
+
+{% block content %}
+{% include "components/page_header.html" %}
+<div class="card border-0 shadow-sm">
+    <div class="card-header erp-card-header">
+        <div>
+            <h3 class="h5 mb-0">{{ student.student_name }}</h3>
+            <span class="text-muted small">Admission Number: {{ student.admission_number }}</span>
+        </div>
+        {% include "components/status_badge.html" with status=student.status %}
+    </div>
+    <div class="card-body p-4">
+        <div class="row g-4 erp-detail-grid">
+            <div class="col-12 col-md-6"><strong>Roll Number</strong><span>{{ student.roll_number }}</span></div>
+            <div class="col-12 col-md-6"><strong>Father Name</strong><span>{{ student.father_name }}</span></div>
+            <div class="col-12 col-md-6"><strong>Mother Name</strong><span>{{ student.mother_name|default:"—" }}</span></div>
+            <div class="col-12 col-md-6"><strong>Gender</strong><span>{{ student.gender }}</span></div>
+            <div class="col-12 col-md-6"><strong>Date of Birth</strong><span>{{ student.date_of_birth }}</span></div>
+            <div class="col-12 col-md-6"><strong>Academic Session</strong><span>{{ student.academic_session }}</span></div>
+            <div class="col-12 col-md-6"><strong>Class</strong><span>{{ student.school_class }}</span></div>
+            <div class="col-12 col-md-6"><strong>Section</strong><span>{{ student.section }}</span></div>
+            <div class="col-12 col-md-6"><strong>Mobile Number</strong><span>{{ student.mobile_number }}</span></div>
+            <div class="col-12 col-md-6"><strong>Last Updated</strong><span>{{ student.updated_at }}</span></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

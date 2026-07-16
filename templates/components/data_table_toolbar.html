@@ -1,0 +1,10 @@
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        {% include "components/search_box.html" %}
+    </div>
+</div>
+{% if data_table_toolbar_buttons %}
+    <div class="d-flex justify-content-end mb-3">
+        {% include "components/toolbar.html" with toolbar_buttons=data_table_toolbar_buttons toolbar_label="Data table toolbar" %}
+    </div>
+{% endif %}
