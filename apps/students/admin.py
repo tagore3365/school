@@ -18,7 +18,6 @@ class StudentAdmin(admin.ModelAdmin):
         "school_class",
         "section",
         "gender",
-        "mobile_number",
         "status",
     )
     list_filter = ("academic_session", "school_class", "section", "gender", "status")

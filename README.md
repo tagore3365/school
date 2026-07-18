@@ -94,9 +94,3 @@ pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
-
-## ePunjab Student Import
-
-The **Administration → Data Migration → Import ePunjab** screen imports valid students directly from the first worksheet of an `.xlsx` ePunjab export. It skips blank, invalid, and duplicate admission-number rows without overwriting existing students.
-
-The import screen displays total, imported, skipped, and error row counts after every upload.

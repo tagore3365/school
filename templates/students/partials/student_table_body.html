@@ -1,13 +1,13 @@
 {% for student in students %}
     <tr>
         <td>{{ student.admission_number }}</td>
+        <td>{{ student.roll_number }}</td>
         <td>{{ student.student_name }}</td>
         <td>{{ student.father_name }}</td>
         <td>{{ student.school_class }}</td>
         <td>{{ student.section }}</td>
-        <td>{{ student.gender }}</td>
-        <td>{{ student.mobile_number|default:"—" }}</td>
-        <td class="text-end text-nowrap">
+        <td>{% include "components/status_badge.html" with status=student.status %}</td>
+        <td class="text-end">
             <a class="btn btn-sm btn-outline-primary" href="{% url 'students:student_detail' student.idn %}">View</a>
             <a class="btn btn-sm btn-outline-secondary" href="{% url 'students:student_edit' student.idn %}">Edit</a>
             <a class="btn btn-sm btn-outline-danger" href="{% url 'students:student_delete' student.idn %}">Delete</a>
@@ -16,11 +16,7 @@
 {% empty %}
     <tr>
         <td colspan="8">
-            <div class="erp-empty-state text-center text-muted py-4">
-                <div class="erp-empty-icon">👤</div>
-                <p class="mb-3">No students found.</p>
-                <a class="btn btn-outline-primary" href="{{ clear_url }}">Clear Filters</a>
-            </div>
+            {% include "components/empty_state.html" with empty_message="No students found." empty_icon="👤" %}
         </td>
     </tr>
 {% endfor %}

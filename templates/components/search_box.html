@@ -1,30 +1,11 @@
-<form method="get" class="row g-3 align-items-end erp-search-box">
-    <div class="col-12 col-lg-4">
-        <label class="form-label" for="{{ filter_form.q.id_for_label }}">Search</label>
-        {{ filter_form.q }}
+<form method="get" class="row g-3 align-items-center erp-search-box">
+    <div class="col-12 col-md-8 col-xl-6">
+        {{ search_form.q }}
     </div>
-    <div class="col-6 col-lg-2">
-        <label class="form-label" for="{{ filter_form.academic_session.id_for_label }}">Academic Session</label>
-        {{ filter_form.academic_session }}
-    </div>
-    <div class="col-6 col-lg-2">
-        <label class="form-label" for="{{ filter_form.school_class.id_for_label }}">Class</label>
-        {{ filter_form.school_class }}
-    </div>
-    <div class="col-6 col-lg-2">
-        <label class="form-label" for="{{ filter_form.section.id_for_label }}">Section</label>
-        {{ filter_form.section }}
-    </div>
-    <div class="col-6 col-lg-2">
-        <label class="form-label" for="{{ filter_form.gender.id_for_label }}">Gender</label>
-        {{ filter_form.gender }}
-    </div>
-    <div class="col-6 col-lg-2">
-        <label class="form-label" for="{{ filter_form.page_size.id_for_label }}">Rows per page</label>
-        {{ filter_form.page_size }}
-    </div>
-    <div class="col-12 col-lg-4">
-        <button class="btn btn-primary" type="submit">Apply</button>
-        <a class="btn btn-outline-secondary" href="{{ clear_url }}">Clear Filters</a>
+    <div class="col-12 col-md-4">
+        <button class="btn btn-primary" type="submit">Search</button>
+        {% if search_query %}
+            <a class="btn btn-outline-secondary" href="{{ clear_url }}">Clear</a>
+        {% endif %}
     </div>
 </form>

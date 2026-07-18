@@ -31,12 +31,12 @@ class Student(models.Model):
 
     idn = models.BigAutoField(primary_key=True)
     admission_number = models.CharField(max_length=50, unique=True, db_index=True)
-    roll_number = models.PositiveIntegerField(default=1, validators=[MinValueValidator(1)])
+    roll_number = models.PositiveIntegerField(validators=[MinValueValidator(1)])
     student_name = models.CharField(max_length=150)
     father_name = models.CharField(max_length=150)
     mother_name = models.CharField(max_length=150, blank=True)
-    gender = models.CharField(max_length=10, choices=Gender.choices, default=Gender.OTHER)
-    date_of_birth = models.DateField(blank=True, null=True)
+    gender = models.CharField(max_length=10, choices=Gender.choices)
+    date_of_birth = models.DateField()
     academic_session = models.ForeignKey(
         AcademicSession,
         on_delete=models.PROTECT,
@@ -53,8 +53,7 @@ class Student(models.Model):
         on_delete=models.PROTECT,
         related_name="students",
     )
-    mobile_number = models.CharField(blank=True, max_length=15, validators=[mobile_number_validator])
-    address = models.TextField(blank=True)
+    mobile_number = models.CharField(max_length=15, validators=[mobile_number_validator])
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.ACTIVE)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

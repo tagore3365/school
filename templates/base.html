@@ -26,17 +26,6 @@
                     <a class="nav-link text-white {% if request.resolver_match.url_name == 'student_photos' %}active{% endif %}" href="{% url 'students:student_photos' %}">Student Photos <span class="small text-white-50">Coming Soon</span></a>
                 </div>
             </details>
-            <details class="sidebar-group"{% if request.resolver_match.url_name == 'epunjab_import' %} open{% endif %}>
-                <summary class="nav-link text-white sidebar-summary">Administration</summary>
-                <div class="sidebar-submenu">
-                    <details class="sidebar-group sidebar-nested-group"{% if request.resolver_match.url_name == 'epunjab_import' %} open{% endif %}>
-                        <summary class="nav-link text-white sidebar-summary">Data Migration</summary>
-                        <div class="sidebar-submenu">
-                            <a class="nav-link text-white {% if request.resolver_match.url_name == 'epunjab_import' %}active{% endif %}" href="{% url 'students:epunjab_import' %}">Import ePunjab</a>
-                        </div>
-                    </details>
-                </div>
-            </details>
             <a class="nav-link text-white {% if request.resolver_match.url_name == 'reports' %}active{% endif %}" href="{% url 'core:reports' %}">Reports</a>
             <a class="nav-link text-white {% if request.resolver_match.url_name == 'settings' %}active{% endif %}" href="{% url 'core:settings' %}">Settings</a>
         </nav>

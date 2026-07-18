@@ -5,7 +5,6 @@ from django.urls import path
 from apps.core.views import ComingSoonView
 
 from .views import (
-    EpunjabImportView,
     StudentCreateView,
     StudentDeleteView,
     StudentDetailView,
@@ -19,7 +18,6 @@ urlpatterns = [
     path("", StudentListView.as_view(), name="student_list"),
     path("add/", StudentCreateView.as_view(), name="student_add"),
     path("entry/", StudentCreateView.as_view(), name="student_entry"),
-    path("import/epunjab/", EpunjabImportView.as_view(), name="epunjab_import"),
     path("<int:idn>/", StudentDetailView.as_view(), name="student_detail"),
     path("<int:idn>/edit/", StudentUpdateView.as_view(), name="student_edit"),
     path("<int:idn>/delete/", StudentDeleteView.as_view(), name="student_delete"),
