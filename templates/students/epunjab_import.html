@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Import ePunjab | School MIS{% endblock %}
+
+{% block content %}
+{% include "components/page_header.html" %}
+
+<div class="card border-0 shadow-sm erp-import-card">
+    <div class="card-body p-4">
+        <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-lg-8">
+                    <label class="form-label" for="{{ form.excel_file.id_for_label }}">{{ form.excel_file.label }}</label>
+                    {{ form.excel_file }}
+                    <div class="form-text">Select an ePunjab .xlsx export file. Maximum file size: 20 MB.</div>
+                    {% for error in form.excel_file.errors %}
+                        <div class="invalid-feedback d-block">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="col-12 col-lg-4">
+                    <button class="btn btn-primary btn-lg w-100" type="submit">Import Students</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if import_summary %}
+    <div class="row g-3 mt-1">
+        <div class="col-12 col-md-3"><div class="card border-0 shadow-sm erp-import-summary-card"><div class="card-body"><span>Total Rows</span><strong>{{ import_summary.total_rows }}</strong></div></div></div>
+        <div class="col-12 col-md-3"><div class="card border-0 shadow-sm erp-import-summary-card"><div class="card-body"><span>Imported</span><strong class="text-success">{{ import_summary.imported_rows }}</strong></div></div></div>
+        <div class="col-12 col-md-3"><div class="card border-0 shadow-sm erp-import-summary-card"><div class="card-body"><span>Skipped</span><strong>{{ import_summary.skipped_rows }}</strong></div></div></div>
+        <div class="col-12 col-md-3"><div class="card border-0 shadow-sm erp-import-summary-card"><div class="card-body"><span>Errors</span><strong class="text-danger">{{ import_summary.error_rows }}</strong></div></div></div>
+    </div>
+    {% if import_summary.skipped_details %}
+        <div class="card border-0 shadow-sm mt-4">
+            <div class="card-header erp-card-header">
+                <div>
+                    <h3 class="h5 mb-0">Skipped Rows</h3>
+                    <span class="text-muted small">Only rows that were not imported are shown below.</span>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Excel Row</th>
+                            <th>Admission Number</th>
+                            <th>Student Name</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in import_summary.skipped_details %}
+                            <tr>
+                                <td>{{ row.row_number }}</td>
+                                <td>{{ row.admission_number|default:"—" }}</td>
+                                <td>{{ row.student_name|default:"—" }}</td>
+                                <td class="text-danger">{{ row.reason }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endif %}
+    <div class="mt-4">
+        <a class="btn btn-outline-primary" href="{% url 'students:student_list' %}">View Students</a>
+    </div>
+{% endif %}
+{% endblock %}

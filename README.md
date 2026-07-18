@@ -83,7 +83,7 @@ The current demo supports:
 - Delete Student with confirmation
 - Success messages after create, update, and delete
 
-All create and edit operations use the existing Student Entry UI. Import, photos, reports, attendance, and fees are intentionally not implemented.
+All create and edit operations use the existing Student Entry UI. Photos, reports, attendance, and fees are intentionally not implemented.
 
 ## Local Setup
 
