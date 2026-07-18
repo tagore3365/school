@@ -1,0 +1,79 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}School MIS{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+</head>
+<body>
+<div class="app-shell d-flex min-vh-100 bg-light">
+    <aside class="sidebar bg-dark text-white d-flex flex-column flex-shrink-0">
+        <div class="sidebar-brand px-4 py-4 border-bottom border-secondary">
+            <span class="d-block fs-5 fw-bold">{{ school_name }}</span>
+            <span class="text-white-50 small">Management Information System</span>
+        </div>
+        <nav class="nav nav-pills flex-column gap-1 p-3">
+            <a class="nav-link text-white {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'core:dashboard' %}">Dashboard</a>
+            <details class="sidebar-group" open>
+                <summary class="nav-link text-white sidebar-summary">Student Management</summary>
+                <div class="sidebar-submenu">
+                    <a class="nav-link text-white {% if request.resolver_match.url_name == 'student_list' %}active{% endif %}" href="{% url 'students:student_list' %}">Student Master</a>
+                    <a class="nav-link text-white {% if request.resolver_match.url_name == 'bulk_import' %}active{% endif %}" href="{% url 'students:bulk_import' %}">Bulk Import <span class="small text-white-50">Coming Soon</span></a>
+                    <a class="nav-link text-white {% if request.resolver_match.url_name == 'student_promotion' %}active{% endif %}" href="{% url 'students:student_promotion' %}">Student Promotion <span class="small text-white-50">Coming Soon</span></a>
+                    <a class="nav-link text-white {% if request.resolver_match.url_name == 'student_photos' %}active{% endif %}" href="{% url 'students:student_photos' %}">Student Photos <span class="small text-white-50">Coming Soon</span></a>
+                </div>
+            </details>
+            <details class="sidebar-group"{% if request.resolver_match.url_name == 'epunjab_import' %} open{% endif %}>
+                <summary class="nav-link text-white sidebar-summary">Administration</summary>
+                <div class="sidebar-submenu">
+                    <details class="sidebar-group sidebar-nested-group"{% if request.resolver_match.url_name == 'epunjab_import' %} open{% endif %}>
+                        <summary class="nav-link text-white sidebar-summary">Data Migration</summary>
+                        <div class="sidebar-submenu">
+                            <a class="nav-link text-white {% if request.resolver_match.url_name == 'epunjab_import' %}active{% endif %}" href="{% url 'students:epunjab_import' %}">Import ePunjab</a>
+                        </div>
+                    </details>
+                </div>
+            </details>
+            <a class="nav-link text-white {% if request.resolver_match.url_name == 'reports' %}active{% endif %}" href="{% url 'core:reports' %}">Reports</a>
+            <a class="nav-link text-white {% if request.resolver_match.url_name == 'settings' %}active{% endif %}" href="{% url 'core:settings' %}">Settings</a>
+        </nav>
+        <div class="mt-auto p-3 small text-white-50 border-top border-secondary">
+            Localhost Version {{ software_version }}
+        </div>
+    </aside>
+
+    <div class="main-panel flex-grow-1 d-flex flex-column">
+        <header class="top-header bg-white border-bottom shadow-sm px-4 py-3">
+            <div class="row g-3 align-items-center">
+                <div class="col-12 col-xl-4">
+                    <h1 class="h4 mb-0">{{ school_name }}</h1>
+                    <span class="text-muted small">ERP Application Shell</span>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <span class="header-label">Academic Session</span>
+                    <strong class="d-block">{{ current_academic_session }}</strong>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <span class="header-label">Version</span>
+                    <strong class="d-block">{{ software_version }}</strong>
+                </div>
+                <div class="col-12 col-md-4 col-xl-4 text-md-end">
+                    <span class="header-label">Current Date</span>
+                    <strong class="d-block">{% now "F j, Y" %}</strong>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-area flex-grow-1 p-4">
+            {% include "components/messages.html" %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</div>
+<script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/custom.js' %}"></script>
+</body>
+</html>

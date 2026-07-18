@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Student Master | School MIS{% endblock %}
+
+{% block content %}
+{% include "components/page_header.html" %}
+{% include "components/data_table_toolbar.html" %}
+<p class="text-muted mb-3">Showing {{ filtered_count }} of {{ total_count }} Students</p>
+{% include "components/data_table.html" %}
+{% include "components/pagination.html" with pagination_label="Student list pagination" %}
+{% endblock %}

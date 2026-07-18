@@ -1,0 +1,13 @@
+<div class="card {{ card_class|default:'border-0 shadow-sm' }}">
+    {% if card_title or card_subtitle %}
+        <div class="card-header erp-card-header">
+            <div>
+                {% if card_title %}<h3 class="h5 mb-0">{{ card_title }}</h3>{% endif %}
+                {% if card_subtitle %}<span class="text-muted small">{{ card_subtitle }}</span>{% endif %}
+            </div>
+        </div>
+    {% endif %}
+    <div class="card-body {{ card_body_class|default:'p-4' }}">
+        {% if card_body_template %}{% include card_body_template %}{% endif %}
+    </div>
+</div>
